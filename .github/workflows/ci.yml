@@ -18,5 +18,11 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      - name: Install SwiftLint
+        run: brew list swiftlint >/dev/null 2>&1 || brew install swiftlint
+
+      - name: Lint Swift
+        run: swiftlint lint --strict
+
       - name: Build and test
         run: xcodebuild clean test -project PomoBar.xcodeproj -scheme PomoBar -destination 'platform=macOS'
